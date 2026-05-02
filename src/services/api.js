@@ -8,8 +8,16 @@ export const getAccounts = (uid, cl)    => axios.get(`${B}/accounts/`, p(uid, { 
 export const getProjects = (uid, cl, ac)=> axios.get(`${B}/projects/`, p(uid, { cluster: cl, account: ac })).then(r => r.data);
 export const getEmployees= (uid, cl, ac, pr) => axios.get(`${B}/employees/`, p(uid, { cluster: cl, account: ac, project: pr })).then(r => r.data);
 export const getTRFs     = (uid, cl, ac, pr, em) => axios.get(`${B}/trfs/`, p(uid, { cluster: cl, account: ac, project: pr, employee: em })).then(r => r.data);
-export const getInvoices = (uid, rid)   => axios.get(`${B}/invoices/${rid}/`, p(uid)).then(r => r.data);
+export const getTRFsGrouped = (uid) => axios.get(`${B}/trfs/grouped/`, p(uid)).then(r => r.data);
+export const getAccountProjectList = (uid, listId, extra = {}) => {
+  const params = { ...extra };
+  if (listId) params.list_id = listId;
+  return axios.get(`${B}/lists/account-project/`, p(uid, params)).then(r => r.data);
+};
+export const getInvoices = (uid, rid, owner) =>
+  axios.get(`${B}/invoices/${rid}/`, p(uid, owner ? { owner } : {})).then(r => r.data);
 export const getReceiptUrl=(uid, rid)   => axios.get(`${B}/invoices/${rid}/receipt/`, p(uid)).then(r => r.data.url);
+export const getEntryReceiptUrl=(uid, eid)=> axios.get(`${B}/invoices/entries/${eid}/receipt/`, p(uid)).then(r => r.data.url);
 
 export async function loginWithPassword(username, password) {
   const r = await fetch(`${B}/auth/password/`, {

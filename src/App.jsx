@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { loginWithPassword } from "./services/api";
 import Dashboard from "./components/Dashboard";
+import "./App.css";
 
 export default function App() {
   const [userId, setUserId] = useState(null);
@@ -24,35 +25,42 @@ export default function App() {
   };
 
   if (!userId) return (
-    <div style={{ backgroundColor: "#f4f4f4", minHeight: "100vh", display:"flex", flexDirection:"column", alignItems:"center", justifyContent:"center" }}>
-      <h1>SAP Concur Invoice Portal</h1>
-
-      <input
-        placeholder="Username"
-        value={form.username}
-        onChange={e => setForm({ ...form, username: e.target.value })}
-        style={{ padding: 10, width: 300, marginBottom: 10 }}
-      />
-      <input
-        placeholder="Password"
-        type="password"
-        value={form.password}
-        onChange={e => setForm({ ...form, password: e.target.value })}
-        style={{ padding: 10, width: 300, marginBottom: 10 }}
-      />
-
-      <button onClick={handleLogin}
-        style={{ padding:"12px 32px", fontSize:16, cursor:"pointer", background:"#0070f3", color:"#fff", border:"none", borderRadius:8 }}>
-        Login
-      </button>
-
-      {error && <p style={{ color: "red" }}>{error}</p>}
+    <div className="app-shell">
+      <header className="app-topbar">
+        <div className="brand">Concur<span>View</span></div>
+      </header>
+      <main className="app-body">
+        <div className="login-card">
+          <h1 className="login-title">Invoice Portal</h1>
+          <p className="login-subtitle">Sign in to view expense receipts and report details.</p>
+          <div className="field-group">
+            <input
+              placeholder="Username"
+              value={form.username}
+              onChange={e => setForm({ ...form, username: e.target.value })}
+            />
+            <input
+              placeholder="Password"
+              type="password"
+              value={form.password}
+              onChange={e => setForm({ ...form, password: e.target.value })}
+            />
+          </div>
+          <button className="cta-button" onClick={handleLogin}>Login</button>
+          {error && <div className="login-error">{error}</div>}
+        </div>
+      </main>
     </div>
   );
 
   return (
-    <div style={{ backgroundColor: "#f4f4f4", minHeight: "100vh" }}>
-      <Dashboard userId={userId} />
+    <div className="app-shell">
+      <header className="app-topbar">
+        <div className="brand">Concur<span>View</span></div>
+      </header>
+      <main className="app-body">
+        <Dashboard userId={userId} />
+      </main>
     </div>
   );
 }
